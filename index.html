@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only D7 | Minecraft Edition</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#000;
+    font-family:'Press Start 2P', cursive;
+    color:#00ff88;
+    overflow:hidden;
+    direction:rtl;
+}
+
+/* خلفية نجوم */
+canvas{
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+/* محتوى */
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+h1{
+    font-size:35px;
+    text-shadow:0 0 15px #00ff88;
+}
+
+p{
+    font-size:12px;
+    margin-top:20px;
+}
+
+button{
+    margin:10px;
+    padding:15px;
+    background:#111;
+    color:#00ff88;
+    border:2px solid #00ff88;
+    cursor:pointer;
+    font-family:'Press Start 2P', cursive;
+}
+
+button:hover{
+    background:#00ff88;
+    color:black;
+}
+
+/* بلوكات */
+.block{
+    width:40px;
+    height:40px;
+    position:absolute;
+    background:#654321;
+    box-shadow: inset 0 0 10px #000;
+    border:2px solid #3e2a14;
+}
+
+.score{
+    position:absolute;
+    top:20px;
+    right:20px;
+    z-index:3;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="score">النقاط: <span id="points">0</span> 💎</div>
+
+<div class="container">
+    <h1>Only D7</h1>
+    <p>ياسر من المغرب واياد من مصر يرحبون بكم</p>
+    <button onclick="spawnBlock()">⛏️ حط بلوك</button>
+    <button onclick="toggleMusic()">🎵 موسيقى</button>
+</div>
+
+<!-- أصوات -->
+<audio id="placeSound">
+<source src="https://www.myinstants.com/media/sounds/minecraft-place.mp3">
+</audio>
+
+<audio id="breakSound">
+<source src="https://www.myinstants.com/media/sounds/minecraft-break.mp3">
+</audio>
+
+<audio id="music" loop>
+<source src="https://www.soundjay.com/free-music/sounds/music-track-1.mp3">
+</audio>
+
+<script>
+// خلفية نجوم
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+
+let stars=[];
+for(let i=0;i<150;i++){
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2
+});
+}
+
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#00ff88";
+stars.forEach(s=>{
+ctx.fillRect(s.x,s.y,s.size,s.size);
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+// نظام نقاط
+let score=0;
+function spawnBlock(){
+let block=document.createElement("div");
+block.className="block";
+block.style.left=Math.random()*innerWidth+"px";
+block.style.top=Math.random()*innerHeight+"px";
+
+block.onclick=function(){
+document.getElementById("breakSound").play();
+score+=10;
+document.getElementById("points").innerText=score;
+block.remove();
+};
+
+document.body.appendChild(block);
+document.getElementById("placeSound").play();
+}
+
+// موسيقى
+function toggleMusic(){
+let m=document.getElementById("music");
+m.paused?m.play():m.pause();
+}
+
+window.onresize=function(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+}
+</script>
+
+</body>
+</html>
